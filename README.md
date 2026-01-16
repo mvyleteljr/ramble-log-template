@@ -20,12 +20,19 @@ A personal knowledge system built for how humans actually think — in rambles, 
    cd ramble-log
    ```
 
-2. **Open in Claude Code**
+2. **Install the skill**
+
+   Copy the skill to Claude Code's global skills directory:
+   ```bash
+   cp -r .claude/skills/ramble-log ~/.claude/skills/
+   ```
+
+3. **Open in Claude Code**
    ```bash
    claude
    ```
 
-3. **Add something to your inbox**
+4. **Add something to your inbox**
 
    Edit `_inbox.md` with any text — voice transcription, random thoughts, whatever:
    ```
@@ -34,7 +41,7 @@ A personal knowledge system built for how humans actually think — in rambles, 
    had an idea for an essay about how tools shape thinking.
    ```
 
-4. **Process it**
+5. **Process it**
 
    Just say: `process`
 
@@ -123,12 +130,12 @@ Create calendar events from rambles.
 1. Go to [Google Cloud Console](https://console.cloud.google.com/)
 2. Create a project and enable Google Calendar API
 3. Create OAuth credentials (Desktop app)
-4. Download `credentials.json` to `.claude/skills/ramble-log/`
+4. Download `credentials.json` to `~/.claude/skills/ramble-log/`
 5. Run any `gcal.py` command — it'll open browser for auth
 
 **Usage:**
 ```bash
-cd .claude/skills/ramble-log
+cd ~/.claude/skills/ramble-log
 uv run gcal.py create "Meeting" "tomorrow 2pm" "1h"
 uv run gcal.py list --days 7
 uv run gcal.py free "tomorrow"
@@ -144,7 +151,7 @@ Post tweets directly from rambles.
 1. Sign up at [developer.x.com](https://developer.x.com)
 2. Create a project with Read/Write permissions
 3. Generate all four credentials
-4. Create `.claude/skills/ramble-log/x_credentials.json`:
+4. Create `~/.claude/skills/ramble-log/x_credentials.json`:
    ```json
    {
        "api_key": "...",
@@ -153,12 +160,12 @@ Post tweets directly from rambles.
        "access_token_secret": "..."
    }
    ```
-5. Run `uv sync` to install tweepy
+5. Run `uv sync` in `~/.claude/skills/ramble-log/` to install tweepy
 
 **Usage:**
 Include `tweet this: "your tweet"` in a ramble, or run directly:
 ```bash
-cd .claude/skills/ramble-log
+cd ~/.claude/skills/ramble-log
 uv run tweet.py "Your tweet here"
 ```
 
