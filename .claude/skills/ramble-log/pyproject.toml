@@ -1,0 +1,15 @@
+[project]
+name = "ramble-log"
+version = "0.1.0"
+description = "Voice-first personal logging system with optional integrations"
+requires-python = ">=3.10"
+dependencies = [
+    "google-auth-oauthlib>=1.0.0",
+    "google-auth>=2.0.0",
+    "google-api-python-client>=2.0.0",
+    "python-dateutil>=2.8.0",
+    "tweepy>=4.14.0",
+]
+
+[project.scripts]
+gcal = "gcal:main"
